@@ -1,14 +1,1 @@
-"""Exception-to-HTTP mapping for jobs service.
-
-Registers jobs-specific exception handlers on the FastAPI app.
-Uses tp360_shared global handlers plus any service-specific overrides.
-"""
-
-from fastapi import FastAPI
-
-from tp360_shared.errors.handlers import register_exception_handlers
-
-
-def setup_exception_handlers(app: FastAPI) -> None:
-    """Register all exception handlers for the jobs service."""
-    register_exception_handlers(app)
+OV","52.34463000","6.65942000"],["Gemeente Borne","NL","OV","52.31120000","6.74404000"],["Gemeente Dalfsen","NL","OV","52.52461000","6.27214000"],["Gemeente Deventer","NL","OV","52.26927000","6.23795000"],["Gemeente Dinkelland","NL","OV","52.37108000","6.89294000"],["Gemeente Enschede","NL","OV","52.21909000","6.88041000"],["Gemeente Haaksbergen","NL","OV","52.15514000","6.75404000"],["Gemeente Hardenberg","NL","OV","52.59312000","6.534

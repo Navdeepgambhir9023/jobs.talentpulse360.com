@@ -49,6 +49,14 @@ class JobService:
         Returns:
             Created job record.
         """
+        # Resolve organization public_id → internal BIGINT id
+        org_public_id = data.pop("organization_public_id", None)
+        if org_public_id:
+            org_id = await self._resolve_public_id(
+                "organizations", org_public_id,
+            )
+            data["organization_id"] = org_id
+
         data["status"] = "draft"
         job = await self._job_repo.create(data)
         await self._events.emit_job_created(job)
@@ -176,3 +184,17 @@ class JobService:
         allowed = _VALID_TRANSITIONS.get(current, set())
         if target not in allowed:
             raise InvalidJobStatusTransitionError(current, target)
+
+    async def _resolve_public_id(
+        self, table: str, public_id: str,
+    ) -> int:
+        """Resolve a public_id to an internal BIGINT id via direct query."""
+        pool = self._job_repo._pool
+        async with pool.acquire() as conn:
+            row = await conn.fetchrow(
+                f"SELECT id FROM {table} WHERE public_id = $1", public_id,
+            )
+        if not row:
+            entity = table.rstrip("s").capitalize()
+            raise NotFoundError(entity, public_id)
+        return row["id"]

@@ -1,1 +1,1 @@
-"""Jobs service core configuration and exception handling."""
+83000","4.91528000"],["Langeheit","NL","NH","52.49200000","4.7
